@@ -188,7 +188,101 @@ A curated list of implementations of AI driven k-space sampling techniques.
 
 ---
 
-## 4. Sampling Patterns & Utilities
+## 5. Non-Cartesian Trajectory Optimization
+
+Methods that optimize non-Cartesian (spiral, radial, 3D) k-space trajectories. Approaches fall into two camps: **penalty-based** (enforces hardware constraints via Lagrange multipliers/penalties on gradient feasibility) or **projection-based** (projects trajectories onto the feasible gradient constraint manifold after each optimization step).
+
+### 5a. Learned Trajectory Methods
+
+| Paper | Year | Paper Link | Recon Learned | Method | Key Contribution |
+|---|---|---|---|---|---|
+| **PILOT: Physics-Informed Learned Optimal Trajectories for Accelerated MRI** | 2021 | [Link](https://arxiv.org/abs/1909.05773) | Yes | Penalty | Jointly learns multi-channel non-Cartesian trajectories with gradient hardware constraints enforced via penalties. |
+| **Multi-PILOT: Learned Feasible Multiple Acquisition Trajectories for Dynamic MRI** | 2023 | [Link](https://arxiv.org/abs/2303.07150) | Yes | Projection | Learns per-frame trajectories for dynamic MRI with waveform projection onto gradient constraints. |
+| **BJORK: B-spline Parameterized Joint Optimization of Reconstruction and K-space Trajectories** | 2022 | [Link](https://arxiv.org/abs/2111.02912) | Yes | Penalty | B-spline parameterization of trajectories with efficient NUFFT Jacobian approximation for 2D MRI. |
+| **Stochastic Optimization of 3D Non-Cartesian Sampling Trajectory (SNOPY)** | 2022 | [Link](https://arxiv.org/abs/2209.11030) | Yes | Penalty | Framework for optimizing 3D non-Cartesian trajectories via gradient waveform or rotation angle parameterization. |
+
+#### BibTeX
+
+```bibtex
+@article{weiss2021pilot,
+  title={{PILOT}: Physics-Informed Learned Optimal Trajectories for Accelerated {MRI}},
+  author={Weiss, Tomer and Senouf, Ortal and Vedula, Sanketh and Michailovich, Oleg and Zibulevsky, Michael and Bronstein, Alex},
+  journal={Machine Learning for Biomedical Imaging},
+  year={2021},
+  eprint={1909.05773},
+  archivePrefix={arXiv}
+}
+
+@article{shor2023multipilot,
+  title={{Multi PILOT}: Learned Feasible Multiple Acquisition Trajectories for Dynamic {MRI}},
+  author={Shor, Tamir and Weiss, Tomer and Noti, Dor and Bronstein, Alex},
+  journal={arXiv preprint arXiv:2303.07150},
+  year={2023}
+}
+
+@article{wang2022bjork,
+  title={B-spline Parameterized Joint Optimization of Reconstruction and {K}-space Trajectories ({BJORK}) for Accelerated 2D {MRI}},
+  author={Wang, Guanhua and Luo, Tianrui and Nielsen, Jon-Fredrik and Noll, Douglas C. and Fessler, Jeffrey A.},
+  journal={IEEE Transactions on Medical Imaging},
+  year={2022},
+  doi={10.1109/TMI.2022.3161875},
+  eprint={2111.02912},
+  archivePrefix={arXiv}
+}
+
+@article{wang2022snopy,
+  title={Stochastic optimization of 3D non-cartesian sampling trajectory ({SNOPY})},
+  author={Wang, Guanhua and Nielsen, Jon-Fredrik and Fessler, Jeffrey A. and Noll, Douglas C.},
+  journal={arXiv preprint arXiv:2209.11030},
+  year={2022}
+}
+```
+
+- **Code:**
+  - PILOT: [github.com/tomer196/PILOT](https://github.com/tomer196/PILOT) (17 ⭐)
+  - Multi-PILOT: [github.com/tamirshor7/MultiPILOT](https://github.com/tamirshor7/MultiPILOT) (3 ⭐)
+  - BJORK: [github.com/guanhuaw/Bjork](https://github.com/guanhuaw/Bjork) (26 ⭐)
+  - SNOPY: [github.com/guanhuaw/SNOPY](https://github.com/guanhuaw/SNOPY) (14 ⭐)
+
+### 5b. Projection Utilities (mri-nufft)
+
+| Resource | Description |
+|---|---|
+| **`project_trajectory`** | Projection step for feasibility on gradient constraints – [docs](https://mind-inria.github.io/mri-nufft/generated/_autosummary/mrinufft.trajectories.projection.project_trajectory.html) |
+| **Learned Sampling Pattern** | Example: learning a sampling pattern on-the-fly – [example](https://mind-inria.github.io/mri-nufft/generated/autoexamples/GPU/example_learn_samples.html) |
+| **Sampling Densities** | Fast density-based trajectory generation via TSP (not SPARKLING) – [example](https://mind-inria.github.io/mri-nufft/generated/autoexamples/trajectories/example_sampling_densities.html) |
+| **Trajectory Projection** | Basic projection onto hardware constraints – [example](https://mind-inria.github.io/mri-nufft/generated/autoexamples/trajectories/example_traj_projection.html) |
+
+- **Code:** [mind-inria.github.io/mri-nufft](https://mind-inria.github.io/mri-nufft)
+
+### 5c. Traditional Trajectory Generation (SPARKLING)
+
+| Paper | Year | Paper Link | Notes |
+|---|---|---|---|
+| **SPARKLING: Variable-Density k-Space Filling Curves for Accelerated T2*-Weighted MRI** | 2019 | [Link](https://onlinelibrary.wiley.com/doi/abs/10.1002/mrm.27678) | Time-optimal, hardware-compliant non-Cartesian trajectories via TSP; widely used as baseline and starting point. |
+| **Optimizing Full 3D SPARKLING Trajectories for High-Resolution MRI** | 2022 | [Link](https://ieeexplore.ieee.org/document/9729575) | Extends SPARKLING to full 3D for high-resolution T2*-weighted imaging. |
+
+#### BibTeX
+
+```bibtex
+@article{lazarus2019sparkling,
+  title={{SPARKLING}: variable-density k-space filling curves for accelerated {T2*}-weighted {MRI}},
+  author={Lazarus, Camille and Weiss, Patrick and Chauffert, Nicolas and Vignaud, Anne and Mauconduit, Fabien and Ferr\u00e9, Jean-Claude and Kr\u00e9her, Guillaume S and Bonnier, Henri and Vignal, Elise and Guedj, Marie-Aude and others},
+  journal={Magnetic Resonance in Medicine},
+  volume={82},
+  number={1},
+  pages={362--375},
+  year={2019},
+  publisher={Wiley Online Library},
+  doi={10.1002/mrm.27678}
+}
+```
+
+- **SPARKLING code & inquiries:** Contact [chaithya.gr@cea.fr](mailto:chaithya.gr@cea.fr)
+
+---
+
+## 6. Sampling Patterns & Utilities
 
 | Paper | Year | Paper Link | Notes |
 |---|---|---|---|
