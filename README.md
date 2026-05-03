@@ -273,8 +273,8 @@ A widely-used sampling strategy in MRI that ensures a minimum separation distanc
 | **LOUPE** (Bahadir et al.) | 2020 | https://github.com/cagladbahadir/LOUPE |
 | **J-MoDL** (Aggarwal & Jacob) | 2020 | https://github.com/hkaggarwal/J-MoDL |
 | **AutoSamp** (Alkan et al.) | 2024 | https://github.com/alkanc/AutoSamp |
-| **MNet/CLASP** (Huang & Ravishankar) | 2022 | https://github.com/zhishenhuang/mri |
-| **BASS/CLASP** (Zibetti et al.) | 2022 | https://cai2r.net/resources/combined-learning-of-accelerated-mri-sampling-and-reconstruction/ |
+| **MNet** (Huang & Ravishankar) | 2022 | https://github.com/zhishenhuang/mri |
+| **BASS** (Zibetti et al.) | 2022 | https://cai2r.net/resources/combined-learning-of-accelerated-mri-sampling-and-reconstruction/ |
 | **ActiveMRI** (Pineda et al.) | 2020 | https://github.com/facebookresearch/active-mri-acquisition |
 | **SeqMRI** (Yin et al.) | 2021 | https://github.com/tianweiy/SeqMRI |
 | **Poisson-Disc Sampling** | — | https://github.com/mohakpatel/Poisson-Disc-Sampling |
