@@ -33,7 +33,7 @@ A curated list of implementations of AI driven k-space sampling techniques.
 | Paper | Year | Paper Link | Recon Learned | Key Contribution |
 |---|---|---|---|---|
 | **Fast Data-Driven Learning of Parallel MRI Sampling Patterns** | 2021 | [Link](https://www.nature.com/articles/s41598-021-97995-w) | No | Scales data-driven sampling pattern learning to large-scale parallel MRI problems. |
-| [BASS](Alternating Learning Approach for Variational Networks and Undersampling Pattern) | 2022 | [Link](https://arxiv.org/abs/2110.14703) | Yes | Alternates between BASS-based sampling and variational network learning for joint optimization. |
+| Alternating Learning Approach for Variational Networks and Undersampling Pattern | 2022 | [Link](https://arxiv.org/abs/2110.14703) | Yes | Alternates between BASS-based sampling and variational network learning for joint optimization. |
 | **Deep-Learning-Based Optimization of the Under-Sampling Pattern (LOUPE)** | 2020 | [Link](https://arxiv.org/abs/1907.11374) | Yes | End-to-end framework that jointly optimizes under-sampling pattern and reconstruction in a single network. |
 | **OEDIPUS: An Experiment Design Framework for Sparsity-Constrained MRI** | 2019 | [Link](https://arxiv.org/abs/1805.00524) | No | Deterministic sampling via the Cramér-Rao bound, adapted to coil geometry, anatomy, and contrast. |
 | **J-MoDL: Joint Model-Based Deep Learning for Optimized Sampling and Reconstruction** | 2020 | [Link](https://arxiv.org/abs/1911.02945) | Yes | Continuous optimization of sampling locations via non-uniform Fourier transform within a deep unrolled network. |
