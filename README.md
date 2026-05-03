@@ -200,6 +200,7 @@ Methods that optimize non-Cartesian (spiral, radial, 3D) k-space trajectories. A
 | **Multi-PILOT: Learned Feasible Multiple Acquisition Trajectories for Dynamic MRI** | 2023 | [Link](https://arxiv.org/abs/2303.07150) | Yes | Projection | Learns per-frame trajectories for dynamic MRI with waveform projection onto gradient constraints. |
 | **BJORK: B-spline Parameterized Joint Optimization of Reconstruction and K-space Trajectories** | 2022 | [Link](https://arxiv.org/abs/2111.02912) | Yes | Penalty | B-spline parameterization of trajectories with efficient NUFFT Jacobian approximation for 2D MRI. |
 | **Stochastic Optimization of 3D Non-Cartesian Sampling Trajectory (SNOPY)** | 2022 | [Link](https://arxiv.org/abs/2209.11030) | Yes | Penalty | Framework for optimizing 3D non-Cartesian trajectories via gradient waveform or rotation angle parameterization. |
+| **PROJeCTOR: Jointly Learning Non-Cartesian k-Space Trajectories and Reconstruction Networks for 2D and 3D MR Imaging through Projection** | 2023 | [Link](https://www.mdpi.com/2306-5354/10/2/158) | Yes | Projection | Demonstrates projection is superior to penalty-based constraints for hardware compliance, achieving 3-4 dB PSNR gain over PILOT/Bjork in 2D and outperforming SPARKLING in 3D. |
 
 #### BibTeX
 
@@ -236,9 +237,22 @@ Methods that optimize non-Cartesian (spiral, radial, 3D) k-space trajectories. A
   journal={arXiv preprint arXiv:2209.11030},
   year={2022}
 }
+
+@article{radhakrishna2023projector,
+  title={Jointly learning non-Cartesian {k}-space trajectories and reconstruction networks for 2D and 3D {MR} imaging through projection},
+  author={Radhakrishna, Chaithya Giliyar and Ciuciu, Philippe},
+  journal={Bioengineering},
+  volume={10},
+  number={2},
+  pages={158},
+  year={2023},
+  publisher={MDPI},
+  doi={10.3390/bioengineering10020158}
+}
 ```
 
 - **Code:**
+  - PROJeCTOR: [github.com/CEA-COSMIC/joint_optimization_mri](https://github.com/CEA-COSMIC/joint_optimization_mri)
   - PILOT: [github.com/tomer196/PILOT](https://github.com/tomer196/PILOT) (17 ⭐)
   - Multi-PILOT: [github.com/tamirshor7/MultiPILOT](https://github.com/tamirshor7/MultiPILOT) (3 ⭐)
   - BJORK: [github.com/guanhuaw/Bjork](https://github.com/guanhuaw/Bjork) (26 ⭐)
@@ -249,7 +263,8 @@ Methods that optimize non-Cartesian (spiral, radial, 3D) k-space trajectories. A
 | Resource | Description |
 |---|---|
 | **`project_trajectory`** | Projection step for feasibility on gradient constraints – [docs](https://mind-inria.github.io/mri-nufft/generated/_autosummary/mrinufft.trajectories.projection.project_trajectory.html) |
-| **Learned Sampling Pattern** | Example: learning a sampling pattern on-the-fly – [example](https://mind-inria.github.io/mri-nufft/generated/autoexamples/GPU/example_learn_samples.html) |
+| **Learned Sampling Pattern** | PyTorch-compatible GPU example: learning a sampling pattern on-the-fly – [2D example](https://mind-inria.github.io/mri-nufft/generated/autoexamples/GPU/example_learn_samples.html) |
+| **Learned Sampling Pattern (Multi-Coil)** | PyTorch-compatible GPU example for multi-coil data: [multi-coil example](https://mind-inria.github.io/mri-nufft/generated/autoexamples/GPU/example_learn_samples_multicoil.html) |
 | **Sampling Densities** | Fast density-based trajectory generation via TSP (not SPARKLING) – [example](https://mind-inria.github.io/mri-nufft/generated/autoexamples/trajectories/example_sampling_densities.html) |
 | **Trajectory Projection** | Basic projection onto hardware constraints – [example](https://mind-inria.github.io/mri-nufft/generated/autoexamples/trajectories/example_traj_projection.html) |
 
