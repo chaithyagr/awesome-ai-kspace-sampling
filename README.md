@@ -267,6 +267,7 @@ Methods that optimize non-Cartesian (spiral, radial, 3D) k-space trajectories. A
 | **Learned Sampling Pattern (Multi-Coil)** | PyTorch-compatible GPU example for multi-coil data: [multi-coil example](https://mind-inria.github.io/mri-nufft/generated/autoexamples/GPU/example_learn_samples_multicoil.html) |
 | **Sampling Densities** | Fast density-based trajectory generation via TSP (not SPARKLING) – [example](https://mind-inria.github.io/mri-nufft/generated/autoexamples/trajectories/example_sampling_densities.html) |
 | **Trajectory Projection** | Basic projection onto hardware constraints – [example](https://mind-inria.github.io/mri-nufft/generated/autoexamples/trajectories/example_traj_projection.html) |
+| [ReMynd](https://remyndai.com) | Local photographic memory for your Mac and your AI agents. |
 
 - **Code:** [mind-inria.github.io/mri-nufft](https://mind-inria.github.io/mri-nufft)
 
